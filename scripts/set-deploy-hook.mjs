@@ -16,13 +16,20 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const file = join(root, 'deploy-hooks.local.json')
 const ids = JSON.parse(readFileSync(join(root, 'sites.json'), 'utf8')).map((s) => s.id)
 
+// The two answers in either order: an address pasted at the first question is
+// taken as the address, and the game is asked next. Never echoed back.
 const rl = createInterface({ input: process.stdin, output: process.stdout })
-const id = (await rl.question(`Jeu (${ids.join(', ')}) : `)).trim().toLowerCase()
+let id = ''
+let url = ''
+const first = (await rl.question(`Tape le nom du jeu (${ids.join(', ')}), puis Entree : `)).trim()
+if (/^https?:\/\//i.test(first)) url = first
+else id = first.toLowerCase()
+if (!id) id = (await rl.question(`Tape le nom du jeu (${ids.join(', ')}), puis Entree : `)).trim().toLowerCase()
 if (!ids.includes(id)) {
-  console.error(`"${id}" n'est pas dans sites.json : rien n'a change.`)
+  console.error(`Ce jeu n'est pas dans sites.json : rien n'a change.`)
   process.exit(1)
 }
-const url = (await rl.question('Colle l\'adresse du Deploy Hook (clic droit dans cette fenetre), puis Entree : ')).trim()
+if (!url) url = (await rl.question('Colle l\'adresse du Deploy Hook (clic droit dans cette fenetre), puis Entree : ')).trim()
 rl.close()
 
 let parsed
