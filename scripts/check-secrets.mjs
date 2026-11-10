@@ -92,6 +92,10 @@ if (hooks) {
       return null
     },
   })
+  // Who rebuilds each game, a verdict and never the address (the portage moves
+  // them from Vercel to Cloudflare one by one).
+  const host = (v) => (String(v).includes('://api.cloudflare.com/') ? 'Cloudflare' : 'Vercel')
+  console.log(`  chez : ${Object.entries(hooks).map(([id, v]) => `${id} ${host(v)}`).join(', ')}`)
 }
 
 console.log(`\n${errors} erreur(s), ${warnings} avertissement(s).`)
