@@ -1,11 +1,11 @@
-# Nightly prerender rebuild for EVERY game at once: pings each Vercel deploy
+# Nightly prerender rebuild for EVERY game at once: pings each Cloudflare deploy
 # hook so the sites rebuild from their latest commit and the daily pages roll
 # over (/answers shows yesterday's solutions, and the sitemap gets a fresh
 # <lastmod>).
 #
-# Replaces the per-repo daily-rebuild.yml that used to live in each DLE. Same
-# reasoning as push-hourly.yml: GitHub bills per JOB, so ten repos pinging one
-# hook each cost ten times one job pinging ten hooks.
+# Replaces the per-repo daily-rebuild.yml that used to live in each DLE. GitHub
+# bills per JOB, so ten repos pinging one hook each cost ten times one job
+# pinging ten hooks.
 #
 # WHEN IT ACTUALLY RUNS
 # The crons say 10:13 and 10:43 UTC. From 10:00 UTC every timezone from UTC-10

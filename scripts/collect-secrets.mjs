@@ -76,8 +76,8 @@ if (missing.length) {
 }
 
 console.log(`
-Ensuite, pour poser les secrets sur le repo :
+Ensuite, pour poser les deploy hooks sur le repo (CRON_SECRETS n'y sert plus
+depuis le 16/11/2026, aucun workflow ne le lit) :
 
-  gh secret set CRON_SECRETS --repo Tristan-Laine/taxon-cron < cron-secrets.local.json
   gh secret set DEPLOY_HOOKS --repo Tristan-Laine/taxon-cron < deploy-hooks.local.json
 `)
