@@ -1,3 +1,11 @@
+# NO SCHEDULE ANY MORE (2026-12-15): the daily rebuild of the 11 games is the
+# 5:00 release, run by Tristan's VPS (~/serveur/sortie-5h.mjs, sortie-5h.timer,
+# 5:00 Paris time, punctual), which also puts out all that was pushed to main
+# during the day: a push to main no longer builds by itself. GitHub started
+# these crons 2 to 21 hours late. This stays as a manual rebuild
+# (workflow_dispatch) for the day the VPS is down. Everything below describes
+# the scheduled runs as they were.
+#
 # Nightly prerender rebuild for EVERY game at once: pings each Cloudflare deploy
 # hook so the sites rebuild from their latest commit and the daily pages roll
 # over (/answers shows yesterday's solutions, and the sitemap gets a fresh
@@ -49,9 +57,6 @@
 name: Daily prerender rebuild (all games)
 
 on:
-  schedule:
-    - cron: '13 10 * * *'
-    - cron: '43 10 * * *'
   workflow_dispatch:
 
 concurrency:
