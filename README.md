@@ -49,7 +49,10 @@ depuis la suppression de `push-hourly.yml` (16 novembre 2026).
 
 Les URLs de deploy hook, une par jeu, toutes chez Cloudflare depuis le 10 novembre
 2026 : Workers & Pages → le Worker du jeu → Settings → Builds → Deploy Hooks,
-branche `main`.
+branche `prod` (et non plus `main`, depuis le 18 décembre 2026). `prod` est la
+branche que chaque Worker construit ; seule la sortie de 5 h la fait avancer
+jusqu'à `main`. Un hook reconstruit donc la version déjà en ligne, il ne sort pas
+ce qui attend sur `main`.
 
 ```json
 {
