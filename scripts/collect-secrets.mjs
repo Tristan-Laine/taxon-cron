@@ -13,7 +13,7 @@ import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const portfolio = resolve(root, '..')
+const portfolio = resolve(root, '..', '..')
 const sites = JSON.parse(readFileSync(join(root, 'sites.json'), 'utf8'))
 const write = process.argv.includes('--write')
 
